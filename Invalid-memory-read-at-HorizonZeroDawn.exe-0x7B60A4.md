@@ -16,6 +16,13 @@
 .text:00000001407B60B0 41 0F 42 08              cmovb   ecx, [r8]
 ```
 
+Pseudocode:
+
+```
+sub_1401F7A30((__int64)v11, 1i64, &a3a, 0, v15 * v11[12]);
+v17 = *(_DWORD *)a3a.qword0 < v16; // a3a.qword0 points to nullptr
+```
+
 Here, we have an invalid memory read from `nullptr`.
 
 This is a byproduct of `sub_1401F7A30` failing to properly modify one of the argument it's given (it is defaulted to a null pointer), leading to an invalid read later because r8, which was loaded from [rsp + 60h], is a null pointer.
